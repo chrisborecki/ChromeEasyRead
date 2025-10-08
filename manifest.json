@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Reading Ruler Helper",
+  "version": "1.3.0",
+  "description": "Horizontal reading ruler with popup settings.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "action": { "default_title": "Reading Ruler", "default_popup": "popup.html" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}
