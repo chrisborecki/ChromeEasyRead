@@ -63,33 +63,6 @@ if (typeof (LS_KEY) == 'undefined') {
             );
         }
     });
-    hotkeyToggleEnabled.addEventListener("change", () => {
-        if (!cfg) return;
-        cfg.hotkeyToggle = cfg.hotkeyToggle || { enabled: true, alt: true, ctrl: true, key: "q" };
-        cfg.hotkeyToggle.enabled = hotkeyToggleEnabled.checked;
-        setHotKeyInputsEnabled();
-        saveApplyDebounced();
-    });
-    hotkeyToggleCtrl.addEventListener("change", () => {
-        if (!cfg) return;
-        cfg.hotkeyToggle = cfg.hotkeyToggle || { enabled: true, alt: true, ctrl: true, key: "q" };
-        cfg.hotkeyToggle.ctrl = hotkeyToggleCtrl.checked;
-        saveApplyDebounced();
-    });
-    hotkeyToggleAlt.addEventListener("change", () => {
-        if (!cfg) return;
-        cfg.hotkeyToggle = cfg.hotkeyToggle || { enabled: true, alt: true, ctrl: true, key: "q" };
-        cfg.hotkeyToggle.alt = hotkeyToggleAlt.checked;
-        saveApplyDebounced();
-    });
-    hotkeyToggleKey.addEventListener("input", () => {
-        if (!cfg) return;
-        const v = (hotkeyToggleKey.value || "q").substring(0, 1).toLowerCase();
-        hotkeyToggleKey.value = v;
-        cfg.hotkeyToggle = cfg.hotkeyToggle || { enabled: true, alt: true, ctrl: true, key: "q" };
-        cfg.hotkeyToggle.key = v;
-        saveApplyDebounced();
-    });
 
     // init
     (async function init() {
@@ -102,21 +75,33 @@ if (typeof (LS_KEY) == 'undefined') {
         reverseColor.checked = cfg.reverseColor ?? true;
         (cfg.enabled ?? true) ? (on.checked = true) : (off.checked = true);
         hotkeyToggleEnabled.checked = cfg.hotkeyToggle?.enabled ?? true;
-        hotkeyToggleCtrl.checked = cfg.hotkeyToggle?.ctrl ?? true;
+        hotkeyToggleCtrl.checked = cfg.hotkeyToggle?.ctrl ?? false;
         hotkeyToggleAlt.checked = cfg.hotkeyToggle?.alt ?? true;
         hotkeyToggleKey.value = (cfg.hotkeyToggle?.key ?? "q").substring(0, 1).toLowerCase();
         setHotKeyInputsEnabled();
     })();
 
+    function updateHotkeyToggle(prop, value) {
+        if (!cfg) return;
+        cfg.hotkeyToggle = cfg.hotkeyToggle || { enabled: true, alt: true, ctrl: false, key: "q" };
+        cfg.hotkeyToggle[prop] = value;
+        saveApplyDebounced();
+    }
 
-    // hook updates
-    height.addEventListener("input", () => { if (!cfg) return; cfg.height = clampInt(parseInt(height.value, 10), 1, 200); saveApplyDebounced(); });
-    op.addEventListener("input", () => { if (!cfg) return; cfg.opacity = clampNum(parseFloat(op.value), 0, 1); saveApplyDebounced(); });
-    color.addEventListener("input", () => { if (!cfg) return; cfg.color = color.value || "#ffffff"; saveApplyDebounced(); });
-    reverseColor.addEventListener("change", () => { if (!cfg) return; cfg.reverseColor = reverseColor.checked; saveApplyDebounced(); });
-    hotkeyToggleEnabled.addEventListener("change", () => { if (!cfg) return; cfg.hotkeyToggle = cfg.hotkeyToggle || { enabled: true, alt: true, ctrl: true, key: "q" }; cfg.hotkeyToggle.enabled = hotkeyToggleEnabled.checked; saveApplyDebounced(); });
-    hotkeyToggleCtrl.addEventListener("change", () => { if (!cfg) return; cfg.hotkeyToggle = cfg.hotkeyToggle || { enabled: true, alt: true, ctrl: true, key: "q" }; cfg.hotkeyToggle.ctrl = hotkeyToggleCtrl.checked; saveApplyDebounced(); });
-    hotkeyToggleAlt.addEventListener("change", () => { if (!cfg) return; cfg.hotkeyToggle = cfg.hotkeyToggle || { enabled: true, alt: true, ctrl: true, key: "q" }; cfg.hotkeyToggle.alt = hotkeyToggleAlt.checked; saveApplyDebounced(); });
-    hotkeyToggleKey.addEventListener("input", () => { if (!cfg) return; const v = (hotkeyToggleKey.value || "q").substring(0, 1).toLowerCase(); hotkeyToggleKey.value = v; cfg.hotkeyToggle = cfg.hotkeyToggle || { enabled: true, alt: true, ctrl: true, key: "q" }; cfg.hotkeyToggle.key = v; saveApplyDebounced(); });
+    hotkeyToggleEnabled.addEventListener("change", () => {
+        updateHotkeyToggle("enabled", hotkeyToggleEnabled.checked);
+        setHotKeyInputsEnabled();
+    });
+    hotkeyToggleCtrl.addEventListener("change", () => {
+        updateHotkeyToggle("ctrl", hotkeyToggleCtrl.checked);
+    });
+    hotkeyToggleAlt.addEventListener("change", () => {
+        updateHotkeyToggle("alt", hotkeyToggleAlt.checked);
+    });
+    hotkeyToggleKey.addEventListener("input", () => {
+        const v = (hotkeyToggleKey.value || "q").substring(0, 1).toLowerCase();
+        hotkeyToggleKey.value = v;
+        updateHotkeyToggle("key", v);
+    });
 
 }

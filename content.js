@@ -71,6 +71,13 @@
   }
 
   // ====== Handlers ======
+  function applyConfig(nextCfg) {
+    cfg = { ...cfg, ...nextCfg };
+    if (canvas) canvas.style.opacity = String(cfg.opacity);
+    redraw();
+    saveCfg(cfg);
+  }
+
   function setEnabled(v) {
     cfg.enabled = !!v;
     if (!cfg.enabled) ctx && ctx.clearRect(0, 0, innerWidth, innerHeight);
@@ -111,11 +118,7 @@
     if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {
       chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         if (msg?.type === "rr/apply" && msg.cfg) {
-          cfg = { ...cfg, ...msg.cfg };
-          canvas.style.opacity = String(cfg.opacity);
-          redraw();
-          saveCfg(cfg);
-          
+          applyConfig(msg.cfg);
           sendResponse(true);
 
         } else if (msg?.type === "rr/setEnabled") {
