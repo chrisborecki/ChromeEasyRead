@@ -1,11 +1,12 @@
 (() => {
   // ====== CFG & storage ======
   const DEFAULT_CFG = {
-    height: 1,
-    opacity: 1,
-    color: "#ffffff",
+    height: 60,
+    opacity: 0.19,
+    color: "#973030",
+    reverseColor: true,
     enabled: true,
-    hotkeyToggle: { alt: true, key: "q" }
+    hotkeyToggle: { alt: true, ctrl: true,  key: "q" }
   };
 
   const LS_KEY = "__reading_ruler_cfg__";
@@ -40,7 +41,7 @@
       height: "100vh",
       pointerEvents: "none",
       zIndex: "2147483647",
-      mixBlendMode: "difference",
+      //mixBlendMode: "difference",
       display: "block"
     });
     document.documentElement.appendChild(canvas);
@@ -62,6 +63,10 @@
     if (!cfg.enabled || lastY == null) return;
     const y = lastY - cfg.height / 2;
     ctx.fillStyle = cfg.color;
+    
+    if (cfg.reverseColor) canvas.style.mixBlendMode = "difference";
+    else canvas.style.mixBlendMode = "normal";
+
     ctx.fillRect(0, y, innerWidth, cfg.height);
   }
 
@@ -80,9 +85,14 @@
   function onKey(e) {
     const k = e.key?.toLowerCase();
     if (!k) return;
-    if (e.altKey === !!DEFAULT_CFG.hotkeyToggle.alt && k === DEFAULT_CFG.hotkeyToggle.key) {
-      setEnabled(!cfg.enabled);
-      e.preventDefault(); e.stopPropagation();
+    if (
+        e.altKey === !!DEFAULT_CFG.hotkeyToggle.alt &&
+        e.ctrlKey === !!DEFAULT_CFG.hotkeyToggle.ctrl &&
+        k === DEFAULT_CFG.hotkeyToggle.key
+    ) {
+        setEnabled(!cfg.enabled);
+        //e.preventDefault(); 
+        //e.stopPropagation();
     }
   }
 
