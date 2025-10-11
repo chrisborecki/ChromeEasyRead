@@ -28,6 +28,10 @@
             align-items: center;
         }
 
+        .ml10 {
+            margin-left: 10px;
+        }
+
     </style>
 
 </head>
@@ -48,7 +52,7 @@
         <label for="reverseColor">Reverse color</label>
         <input id="reverseColor" type="checkbox">
 
-        <label>Enabled (Ctrl + Alt + Q)</label>
+        <label>Enabled</label>
         <div>
             <label><input type="radio" name="enabled" id="enableOn" value="on"> On</label>
             <label><input type="radio" name="enabled" id="enableOff" value="off"> Off</label>
@@ -56,11 +60,11 @@
 
         <label for="hotkeyToggleEnabled">Hotkey toggle enabled</label>
         <input id="hotkeyToggleEnabled" type="checkbox">
-        <label for="hotkeyToggleCtrl">Hotkey toggle Ctrl</label>
+        <label for="hotkeyToggleCtrl" class="ml10">Ctrl</label>
         <input id="hotkeyToggleCtrl" type="checkbox">
-        <label for="hotkeyToggleAlt">Hotkey toggle Alt</label>
+        <label for="hotkeyToggleAlt" class="ml10">Alt</label>
         <input id="hotkeyToggleAlt" type="checkbox">
-        <label for="hotkeyToggleKey">Hotkey toggle key</label>
+        <label for="hotkeyToggleKey" class="ml10">Key</label>
         <input id="hotkeyToggleKey" type="text" maxlength="1" pattern="[a-zA-Z]">
     </div>
 
