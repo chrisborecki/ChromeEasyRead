@@ -6,7 +6,7 @@
     color: "#973030",
     reverseColor: true,
     enabled: true,
-    hotkeyToggle: { enabled: true, alt: true, ctrl: true,  key: "q" }
+    hotkeyToggle: { enabled: true, alt: true, ctrl: false,  key: "q" }
   };
 
   const LS_KEY = "__reading_ruler_cfg__";
