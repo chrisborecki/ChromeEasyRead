@@ -6,7 +6,7 @@
     color: "#973030",
     reverseColor: true,
     enabled: true,
-    hotkeyToggle: { alt: true, ctrl: true,  key: "q" }
+    hotkeyToggle: { enabled: true, alt: true, ctrl: true,  key: "q" }
   };
 
   const LS_KEY = "__reading_ruler_cfg__";
@@ -85,14 +85,16 @@
   function onKey(e) {
     const k = e.key?.toLowerCase();
     if (!k) return;
+    const hotkey = cfg.hotkeyToggle || DEFAULT_CFG.hotkeyToggle;
     if (
-        e.altKey === !!DEFAULT_CFG.hotkeyToggle.alt &&
-        e.ctrlKey === !!DEFAULT_CFG.hotkeyToggle.ctrl &&
-        k === DEFAULT_CFG.hotkeyToggle.key
+        hotkey.enabled &&
+        e.altKey === !!hotkey.alt &&
+        e.ctrlKey === !!hotkey.ctrl &&
+        k === hotkey.key
     ) {
         setEnabled(!cfg.enabled);
-        //e.preventDefault(); 
-        //e.stopPropagation();
+        e.preventDefault(); 
+        e.stopPropagation();
     }
   }
 
@@ -113,7 +115,9 @@
           canvas.style.opacity = String(cfg.opacity);
           redraw();
           saveCfg(cfg);
+          
           sendResponse(true);
+
         } else if (msg?.type === "rr/setEnabled") {
           setEnabled(!!msg.enabled);
           sendResponse(true);
