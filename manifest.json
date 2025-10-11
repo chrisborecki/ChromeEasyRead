@@ -3,8 +3,8 @@
   "name": "Line Reader",
   "version": "1.0.0",
   "description": "Horizontal reading ruler with popup settings.",
-  "permissions": ["storage", "tabs"],
-  "host_permissions": ["<all_urls>"],
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [],
   "action": { "default_title": "Line Reader", "default_popup": "popup.html" },
   "content_scripts": [
     { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }
